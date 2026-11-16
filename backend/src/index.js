@@ -22,7 +22,7 @@ app.use('/api', salidasRoutes);
 // Ruta de bienvenida / salud
 app.get('/', (req, res) => {
   res.json({
-    message: '🚢 Bienvenido a la API REST de LanchaYa Iquitos',
+    message: 'Bienvenido a la API REST de LanchaYa Iquitos',
     version: '1.0.0',
     endpoints: [
       'GET /api/salidas (filtros: ?destino=&fecha=&tipo=&q=)',
@@ -42,7 +42,7 @@ app.use((req, res) => {
 
 // Middleware de manejo de errores global
 app.use((err, req, res, next) => {
-  console.error('❌ Error capturado en el servidor:', err);
+  console.error('Error capturado en el servidor:', err);
   const status = err.status || 500;
   res.status(status).json({
     error: err.message || 'Error interno del servidor.',
@@ -51,6 +51,6 @@ app.use((err, req, res, next) => {
 
 // Iniciar servidor en el puerto 3000
 app.listen(PORT, () => {
-  console.log(`✅ Servidor LanchaYa ejecutándose en: http://localhost:${PORT}`);
-  console.log(`📡 Endpoints disponibles en: http://localhost:${PORT}/api/salidas`);
+  console.log(`Servidor LanchaYa ejecutandose en: http://localhost:${PORT}`);
+  console.log(`Endpoints disponibles en: http://localhost:${PORT}/api/salidas`);
 });

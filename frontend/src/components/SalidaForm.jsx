@@ -455,3 +455,4 @@ export default function SalidaForm({ isOpen, onClose, onSave, editingSalida }) {
     </div>
   );
 }
+

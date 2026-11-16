@@ -102,7 +102,7 @@ function getCuposIndicator(cupos) {
   }
   if (count <= 4) {
     return {
-      label: `${count} cupos (¡Últimos!)`,
+      label: `${count} cupos (Ultimos)`,
       badgeClass: 'bg-red-50 text-red-700 border-red-200/70 animate-pulse',
       dotClass: 'bg-red-500',
     };
@@ -249,3 +249,4 @@ export default function SalidaCard({ salida, onEdit, onDelete }) {
     </article>
   );
 }
+

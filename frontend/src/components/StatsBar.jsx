@@ -66,3 +66,4 @@ export default function StatsBar({ salidas, destinosCount }) {
     </div>
   );
 }
+

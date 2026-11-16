@@ -52,3 +52,4 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, salida, isDel
     </div>
   );
 }
+

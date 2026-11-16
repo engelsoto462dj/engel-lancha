@@ -21,3 +21,4 @@ router.put('/salidas/:id', updateSalida);
 router.delete('/salidas/:id', deleteSalida);
 
 export default router;
+

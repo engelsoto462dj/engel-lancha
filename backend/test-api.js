@@ -1,19 +1,19 @@
 /**
  * Script de prueba automatizada para la API REST de LanchaYa Iquitos
- * Verifica los 6 endpoints y los códigos de respuesta HTTP requeridos por la rúbrica.
+ * Verifica los 6 endpoints y los codigos de respuesta HTTP requeridos por la rubrica.
  */
 
 const BASE_URL = 'http://localhost:3000/api';
 
 async function testSuite() {
-  console.log('🧪 Iniciando pruebas de la API REST LanchaYa...\n');
+  console.log('Iniciando pruebas de la API REST LanchaYa...\n');
   let exitCode = 0;
 
   async function assert(desc, condition) {
     if (condition) {
-      console.log(`  ✅ [PASS] ${desc}`);
+      console.log(`  [PASS] ${desc}`);
     } else {
-      console.error(`  ❌ [FAIL] ${desc}`);
+      console.error(`  [FAIL] ${desc}`);
       exitCode = 1;
     }
   }
@@ -30,7 +30,7 @@ async function testSuite() {
     const resSalidas = await fetch(`${BASE_URL}/salidas`);
     const salidas = await resSalidas.json();
     await assert('GET /api/salidas responde con 200', resSalidas.status === 200);
-    await assert('GET /api/salidas retorna salidas iniciales (mínimo 12)', salidas.length >= 12);
+    await assert('GET /api/salidas retorna salidas iniciales (minimo 12)', salidas.length >= 12);
 
     // 3. GET /api/salidas con filtros (?destino=, ?tipo=, ?q=)
     const resFiltro = await fetch(`${BASE_URL}/salidas?destino=Nauta&tipo=rapido`);
@@ -50,20 +50,20 @@ async function testSuite() {
     const res404 = await fetch(`${BASE_URL}/salidas/99999`);
     await assert('GET /api/salidas/99999 responde 404 para ID inexistente', res404.status === 404);
 
-    // 5. POST /api/salidas - Validación 400
+    // 5. POST /api/salidas - Validacion 400
     const resPostInvalido = await fetch(`${BASE_URL}/salidas`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         empresa: '',
         destino: 'Nauta',
-        precio: -10, // inválido
-        tipo: 'submarino', // no aceptado
+        precio: -10,
+        tipo: 'submarino',
       }),
     });
-    await assert('POST /api/salidas con datos erróneos responde 400', resPostInvalido.status === 400);
+    await assert('POST /api/salidas con datos erroneos responde 400', resPostInvalido.status === 400);
 
-    // 6. POST /api/salidas - Creación exitosa 201
+    // 6. POST /api/salidas - Creacion exitosa 201
     const futureDate = new Date();
     futureDate.setDate(futureDate.getDate() + 2);
     const isoFuture = futureDate.toISOString().slice(0, 16);
@@ -72,7 +72,7 @@ async function testSuite() {
       empresa: 'Expreso Loreto Test',
       embarcacion: 'Don Alberto V',
       tipo: 'deslizador',
-      destino: 'Mazán',
+      destino: 'Mazan',
       puerto: 'Bellavista Nanay',
       fechaHora: isoFuture,
       duracionHoras: 1,
@@ -91,7 +91,7 @@ async function testSuite() {
 
     const createdId = salidaCreada.id;
 
-    // 7. PUT /api/salidas/:id - Actualización 200
+    // 7. PUT /api/salidas/:id - Actualizacion 200
     const resPut = await fetch(`${BASE_URL}/salidas/${createdId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -105,7 +105,7 @@ async function testSuite() {
     await assert(`PUT /api/salidas/${createdId} responde 200`, resPut.status === 200);
     await assert('Campo precio actualizado a 30', salidaActualizada.precio === 30);
 
-    // 8. DELETE /api/salidas/:id - Eliminación 204
+    // 8. DELETE /api/salidas/:id - Eliminacion 204
     const resDelete = await fetch(`${BASE_URL}/salidas/${createdId}`, {
       method: 'DELETE',
     });
@@ -114,9 +114,9 @@ async function testSuite() {
     const resVerifDelete = await fetch(`${BASE_URL}/salidas/${createdId}`);
     await assert('GET posterior a la salida eliminada responde 404', resVerifDelete.status === 404);
 
-    console.log('\n🎉 ¡Todas las pruebas de la API finalizaron con éxito (Rúbrica 6/6 endpoints cumplida)!');
+    console.log('\nTodas las pruebas de la API finalizaron con exito (Rubrica 6/6 endpoints cumplida).');
   } catch (err) {
-    console.error('❌ Error ejecutando suite de pruebas:', err);
+    console.error('Error ejecutando suite de pruebas:', err);
     exitCode = 1;
   }
 

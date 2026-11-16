@@ -267,3 +267,4 @@ export async function getDestinos(req, res, next) {
     next(err);
   }
 }
+
