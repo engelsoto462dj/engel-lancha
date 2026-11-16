@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "codigo": "LY-4F7K2",
+    "salidaId": 1,
+    "nombre": "Carlos Arévalo",
+    "dni": "72849102",
+    "telefono": "965821345",
+    "cantidadPasajes": 2,
+    "fechaReserva": "2026-11-15T14:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "codigo": "LY-9B3M1",
+    "salidaId": 1,
+    "nombre": "Rosa Elena Pinedo",
+    "dni": "45910283",
+    "telefono": "965102938",
+    "cantidadPasajes": 2,
+    "fechaReserva": "2026-11-15T16:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "codigo": "LY-7W8P5",
+    "salidaId": 4,
+    "nombre": "Miguel Ángel Torres",
+    "dni": "09817264",
+    "telefono": "965471029",
+    "cantidadPasajes": 1,
+    "fechaReserva": "2026-11-15T18:20:00.000Z"
+  },
+  {
+    "id": 4,
+    "codigo": "LY-QQV2Z",
+    "salidaId": 15,
+    "nombre": "Engel Kamin Soto Shapiama",
+    "dni": "60963515",
+    "telefono": "923701942",
+    "cantidadPasajes": 1,
+    "fechaReserva": "2026-11-16T14:07:27.926Z",
+    "salida": {
+      "empresa": "Transportes Río Itaya S.A.C.",
+      "embarcacion": "Rápido curaray",
+      "destino": "Nauta",
+      "puerto": "Puerto Productores",
+      "fechaHora": "2026-11-16T12:04",
+      "precioUnitario": 30,
+      "totalPagar": 30
+    }
+  }
+]

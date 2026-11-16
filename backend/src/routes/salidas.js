@@ -4,6 +4,7 @@ import {
   getSalidaById,
   createSalida,
   updateSalida,
+  updateSalidaEstado,
   deleteSalida,
   getDestinos,
 } from '../controllers/salidas.controller.js';
@@ -18,7 +19,7 @@ router.get('/salidas', getSalidas);
 router.get('/salidas/:id', getSalidaById);
 router.post('/salidas', createSalida);
 router.put('/salidas/:id', updateSalida);
+router.patch('/salidas/:id/estado', updateSalidaEstado);
 router.delete('/salidas/:id', deleteSalida);
 
 export default router;
-

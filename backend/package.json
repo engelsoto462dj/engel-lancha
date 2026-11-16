@@ -1,16 +1,24 @@
 {
   "name": "lanchaya-backend",
-  "version": "1.0.0",
-  "description": "API REST para el sistema fluvial LanchaYa Iquitos",
+  "version": "2.0.0",
+  "description": "API REST para el sistema fluvial LanchaYa Iquitos - Engel Soto",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "test": "node test-api.js"
+    "test": "node test-api.js",
+    "test:unit": "node test-controllers.js"
   },
-  "keywords": ["express", "iquitos", "transporte-fluvial", "lanchas"],
-  "author": "LanchaYa Team",
+  "keywords": [
+    "express",
+    "iquitos",
+    "transporte-fluvial",
+    "lanchas",
+    "amazonas",
+    "rest-api"
+  ],
+  "author": "Engel Soto",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",

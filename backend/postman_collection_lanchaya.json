@@ -1,0 +1,239 @@
+{
+  "info": {
+    "_postman_id": "b3e4f5a1-7c92-491a-8f12-0e9b1a5e7834",
+    "name": "LanchaYa Iquitos - API Collection",
+    "description": "Colección completa de endpoints para el proyecto Full Stack LanchaYa Iquitos (Salidas, Empresas, Reservas, Estadísticas).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Destinos",
+      "item": [
+        {
+          "name": "GET Destinos Únicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/destinos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Salidas",
+      "item": [
+        {
+          "name": "GET Salidas con filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/salidas?destino=Nauta&tipo=rapido&orden=precio&dir=asc",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas"],
+              "query": [
+                { "key": "destino", "value": "Nauta" },
+                { "key": "tipo", "value": "rapido" },
+                { "key": "orden", "value": "precio" },
+                { "key": "dir", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Salida Detalle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/salidas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas", "1"]
+            }
+          }
+        },
+        {
+          "name": "POST Registrar Salida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": 1,\n  \"empresa\": \"Transportes Río Itaya\",\n  \"embarcacion\": \"Rápido Amazonas I\",\n  \"tipo\": \"rapido\",\n  \"destino\": \"Nauta\",\n  \"puerto\": \"Puerto Productores\",\n  \"fechaHora\": \"2026-11-20T08:00\",\n  \"duracionHoras\": 2,\n  \"precio\": 25,\n  \"cupos\": 30\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/salidas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Cambiar Estado de Salida",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"abordando\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/salidas/1/estado",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas", "1", "estado"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Eliminar Salida",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/salidas/999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empresas",
+      "item": [
+        {
+          "name": "GET Empresas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/empresas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "empresas"]
+            }
+          }
+        },
+        {
+          "name": "POST Crear Empresa",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Transportes Nanay S.A.C.\",\n  \"ruc\": \"20987654321\",\n  \"telefono\": \"965112233\",\n  \"puertoBase\": \"Bellavista Nanay\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/empresas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "empresas"]
+            }
+          }
+        },
+        {
+          "name": "GET Salidas de una Empresa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/empresas/1/salidas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "empresas", "1", "salidas"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "POST Reservar Cupos",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Engel Soto\",\n  \"dni\": \"72918273\",\n  \"telefono\": \"965889900\",\n  \"cantidadPasajes\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/salidas/1/reservas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "salidas", "1", "reservas"]
+            }
+          }
+        },
+        {
+          "name": "GET Consultar Reserva por Código",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/reservas/LY-4F7K2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reservas", "LY-4F7K2"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Cancelar Reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/reservas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reservas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estadísticas",
+      "item": [
+        {
+          "name": "GET Estadísticas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/estadisticas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "estadisticas"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

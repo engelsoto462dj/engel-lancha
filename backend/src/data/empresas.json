@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "razonSocial": "Transportes Río Itaya S.A.C.",
+    "ruc": "20528491023",
+    "telefono": "965123456",
+    "puertoBase": "Puerto Productores"
+  },
+  {
+    "id": 2,
+    "razonSocial": "Fluvial Amazonas E.I.R.L.",
+    "ruc": "20493820194",
+    "telefono": "965987321",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 3,
+    "razonSocial": "Expreso Marañón S.A.",
+    "ruc": "20601928374",
+    "telefono": "965456789",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 4,
+    "razonSocial": "Trifrontera Express S.R.L.",
+    "ruc": "20459201831",
+    "telefono": "965654987",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 5,
+    "razonSocial": "Naviera San Juan S.A.C.",
+    "ruc": "20392817402",
+    "telefono": "965321654",
+    "puertoBase": "Puerto Masusa"
+  },
+  {
+    "id": 6,
+    "razonSocial": "Amazon River Speed S.A.",
+    "ruc": "20610293847",
+    "telefono": "965789123",
+    "puertoBase": "Bellavista Nanay"
+  },
+  {
+    "id": 7,
+    "razonSocial": "Consorcio Bajo Amazonas",
+    "ruc": "20583920184",
+    "telefono": "965852963",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 8,
+    "razonSocial": "Naviera Henry S.A.C.",
+    "ruc": "20129384756",
+    "telefono": "965147258",
+    "puertoBase": "Puerto Henry"
+  }
+]

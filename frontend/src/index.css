@@ -3,6 +3,20 @@
 @layer base {
   :root {
     color-scheme: light;
+    --apple-bg: #f5f5f7;
+    --apple-card-bg: rgba(255, 255, 255, 0.95);
+    --apple-text: #1d1d1f;
+    --apple-subtext: #86868b;
+    --apple-border: rgba(0, 0, 0, 0.08);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --apple-bg: #000000;
+    --apple-card-bg: rgba(28, 28, 30, 0.95);
+    --apple-text: #f5f5f7;
+    --apple-subtext: #a1a1a6;
+    --apple-border: rgba(255, 255, 255, 0.12);
   }
   
   html {
@@ -12,39 +26,58 @@
   }
 
   body {
-    background-color: #f5f5f7;
-    color: #1d1d1f;
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
     letter-spacing: -0.011em;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
 /* Apple-style subtle glassmorphism */
 .apple-glass {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.dark .apple-glass {
+  background: rgba(20, 20, 22, 0.85);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 .apple-glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--apple-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .shadow-apple {
-  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.04);
+}
+
+.dark .shadow-apple {
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.35);
 }
 
 .shadow-apple-sm {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
-.shadow-apple-modal {
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+.dark .shadow-apple-sm {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Custom scrollbar */
+.shadow-apple-modal {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.dark .shadow-apple-modal {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Custom iOS scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -53,9 +86,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(140, 140, 150, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(140, 140, 150, 0.45);
 }

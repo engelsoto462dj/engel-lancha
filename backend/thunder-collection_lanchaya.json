@@ -1,0 +1,147 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "LanchaYa Iquitos API",
+  "collectionId": "lanchaya-iquitos-v2",
+  "dateExported": "2026-11-16T12:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "folder_salidas",
+      "name": "Salidas Fluviales",
+      "containerId": ""
+    },
+    {
+      "id": "folder_empresas",
+      "name": "Empresas Fluviales",
+      "containerId": ""
+    },
+    {
+      "id": "folder_reservas",
+      "name": "Reservas de Cupos",
+      "containerId": ""
+    },
+    {
+      "id": "folder_estadisticas",
+      "name": "Estadísticas y Métricas",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "name": "1. Listar destinos únicos",
+      "method": "GET",
+      "url": "http://localhost:3000/api/destinos",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "2. Listar todas las salidas",
+      "method": "GET",
+      "url": "http://localhost:3000/api/salidas",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "3. Filtrar por destino, tipo y precio",
+      "method": "GET",
+      "url": "http://localhost:3000/api/salidas?destino=Nauta&tipo=rapido&precioMin=10&precioMax=50",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "4. Búsqueda y Paginación (page=1, limit=6)",
+      "method": "GET",
+      "url": "http://localhost:3000/api/salidas?page=1&limit=6&q=Amazonas",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "5. Obtener detalle de salida",
+      "method": "GET",
+      "url": "http://localhost:3000/api/salidas/1",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "6. Registrar nueva salida fluvial",
+      "method": "POST",
+      "url": "http://localhost:3000/api/salidas",
+      "containerId": "folder_salidas",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"empresaId\": 1,\n  \"empresa\": \"Transportes Río Itaya\",\n  \"embarcacion\": \"Rápido Curaray II\",\n  \"tipo\": \"rapido\",\n  \"destino\": \"Nauta\",\n  \"puerto\": \"Puerto Productores\",\n  \"fechaHora\": \"2026-11-20T08:00\",\n  \"duracionHoras\": 2,\n  \"precio\": 25,\n  \"cupos\": 30\n}"
+      }
+    },
+    {
+      "name": "7. Cambiar estado de salida (PATCH)",
+      "method": "PATCH",
+      "url": "http://localhost:3000/api/salidas/1/estado",
+      "containerId": "folder_salidas",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estado\": \"abordando\"\n}"
+      }
+    },
+    {
+      "name": "8. Actualizar salida fluvial (PUT)",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/salidas/1",
+      "containerId": "folder_salidas",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"empresa\": \"Transportes Río Itaya\",\n  \"embarcacion\": \"Don José II Modificado\",\n  \"tipo\": \"rapido\",\n  \"destino\": \"Nauta\",\n  \"puerto\": \"Puerto Productores\",\n  \"fechaHora\": \"2026-11-20T10:30\",\n  \"duracionHoras\": 2,\n  \"precio\": 22,\n  \"cupos\": 28\n}"
+      }
+    },
+    {
+      "name": "9. Eliminar salida fluvial (DELETE)",
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/salidas/999",
+      "containerId": "folder_salidas"
+    },
+    {
+      "name": "10. Listar empresas fluviales",
+      "method": "GET",
+      "url": "http://localhost:3000/api/empresas",
+      "containerId": "folder_empresas"
+    },
+    {
+      "name": "11. Registrar nueva empresa",
+      "method": "POST",
+      "url": "http://localhost:3000/api/empresas",
+      "containerId": "folder_empresas",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"razonSocial\": \"Transportes Nanay S.A.C.\",\n  \"ruc\": \"20987654321\",\n  \"telefono\": \"965112233\",\n  \"puertoBase\": \"Bellavista Nanay\"\n}"
+      }
+    },
+    {
+      "name": "12. Listar salidas de una empresa",
+      "method": "GET",
+      "url": "http://localhost:3000/api/empresas/1/salidas",
+      "containerId": "folder_empresas"
+    },
+    {
+      "name": "13. Crear reserva de cupos (POST)",
+      "method": "POST",
+      "url": "http://localhost:3000/api/salidas/1/reservas",
+      "containerId": "folder_reservas",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Engel Soto\",\n  \"dni\": \"72918273\",\n  \"telefono\": \"965889900\",\n  \"cantidadPasajes\": 2\n}"
+      }
+    },
+    {
+      "name": "14. Consultar reserva por código",
+      "method": "GET",
+      "url": "http://localhost:3000/api/reservas/LY-4F7K2",
+      "containerId": "folder_reservas"
+    },
+    {
+      "name": "15. Cancelar reserva (libera cupo)",
+      "method": "DELETE",
+      "url": "http://localhost:3000/api/reservas/1",
+      "containerId": "folder_reservas"
+    },
+    {
+      "name": "16. Obtener estadísticas del sistema",
+      "method": "GET",
+      "url": "http://localhost:3000/api/estadisticas",
+      "containerId": "folder_estadisticas"
+    }
+  ]
+}

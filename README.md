@@ -1,84 +1,107 @@
 # LanchaYa Iquitos - Sistema Fluvial Full Stack
 
-> Aplicacion web Full Stack para consulta, registro, edicion y control de salidas fluviales (lanchas, rapidos y deslizadores) desde los puertos de Iquitos hacia la cuenca amazonica.
+> Aplicación web Full Stack para consulta, registro, edición y control de salidas fluviales (lanchas, rápidos y deslizadores), gestión de empresas navieras, reserva de cupos y métricas en tiempo real desde los puertos de Iquitos hacia toda la cuenca amazónica.
 
 ---
 
-## Integrantes
-- Christian Arevalo Jesus (@Christian Arevalo Jesus)
-- Equipo de Desarrollo LanchaYa Iquitos
+## Integrante
+- **Engel Soto**
 
 ---
 
 ## Problema Regional Solucionado
-En Iquitos, la ciudad mas grande del mundo sin conexion por carretera, el rio Amazonas y sus afluentes son las unicas vias de transporte hacia Nauta, Requena, Yurimaguas, Pucallpa, Caballococha y la triple frontera con Colombia y Brasil (Santa Rosa).
+En Iquitos, la ciudad más grande del mundo sin conexión terrestre por carretera, el río Amazonas y sus afluentes son las únicas vías de comunicación hacia Nauta, Requena, Yurimaguas, Pucallpa, Caballococha y la triple frontera con Colombia y Brasil (Santa Rosa).
 
-Historicamente, los pasajeros debian trasladarse fisicamente a los puertos (Puerto Henry, Puerto Masusa, Puerto Productores, Bellavista Nanay), consultar pizarras escritas a mano o guiarse por publicaciones desactualizadas en redes sociales, perdiendo tiempo y dinero.
+Tradicionalmente, los pasajeros debían trasladarse físicamente a los puertos fluviales (Puerto Henry, Puerto Masusa, Puerto Productores, Bellavista Nanay), guiarse por pizarras manuales con tiza o publicaciones desactualizadas en redes sociales, perdiendo tiempo y dinero.
 
-LanchaYa centraliza la informacion en una plataforma accesible, ultra-legible en telefonos celulares (pensada para pasajeros consultando desde los muelles bajo el sol tropical) con estetica minimalista inspirada en Apple Human Interface Guidelines (HIG).
+**LanchaYa** unifica la oferta fluvial en una plataforma rápida, ultra-legible en teléfonos móviles bajo el sol tropical de los muelles, inspirada en las guías de diseño de Apple (iOS Human Interface Guidelines): esquinas redondeadas, controles segmentados, modales fluidos, vidrio esmerilado (`backdrop-blur`) y modo oscuro nativo.
 
 ---
 
-## Stack Tecnologico
+## Arquitectura y Stack Tecnológico
 
-| Capa | Tecnologia | Caracteristicas clave |
+| Capa | Tecnología | Características implementadas |
 |---|---|---|
-| Backend | Node.js + Express 4 | Modular (rutas y controladores separados), CORS, validacion estricta, manejo global de errores |
-| Persistencia | Archivo JSON estructurado | backend/src/data/salidas.json con 14 registros semilla de puertos reales |
-| Frontend | React 18 con Vite | Hooks reactivos, renderizado optimizado, responsive mobile-first |
-| Estilos y UI | Tailwind CSS + Lucide Icons | Look and feel Apple (vidrio esmerilado backdrop-blur, pill buttons, modales fluidos, tipografia SF) |
-| Pruebas de API | Thunder Client / Postman / Automated Suite | Script test-api.js que verifica los 6 endpoints y validaciones 400/404 |
+| **Backend** | Node.js + Express 4 | Arquitectura modular (rutas, controladores, middleware logger de tiempo en ms, `validators.js`), respuestas uniformes `{ error: true, mensaje: "..." }` |
+| **Persistencia** | JSON estructurado | Archivos `salidas.json` (14 salidas reales), `empresas.json` (8 empresas locales) y `reservas.json` |
+| **Frontend** | React + Vite | Diseño iOS puro, hooks reactivos, tabs segmentadas, cuenta regresiva en tiempo real, persistencia de filtros en `localStorage`, Modo Oscuro |
+| **Estilos & UI** | Tailwind CSS + Lucide Icons | Estética iOS Cupertino, tarjetas Apple Glass, barras de progreso de cupos por color, badges de estado |
+| **Pruebas y API** | Thunder Client / Postman / Suite de Pruebas | Archivos exportados `thunder-collection_lanchaya.json`, `postman_collection_lanchaya.json` y scripts de prueba |
 
 ---
 
 ## Estructura del Repositorio
 
-Cumple de forma exacta con la arquitectura solicitada en el documento de requerimientos:
-
 ```text
 lanchaya/
 ├── backend/
 │   ├── src/
-│   │   ├── index.js                     # Servidor Express (puerto 3000)
+│   │   ├── index.js                     # Servidor Express (puerto 3000 o .env)
+│   │   ├── validators.js                # Validaciones centralizadas (Salidas, Empresas, Reservas, Estados)
+│   │   ├── middleware/
+│   │   │   └── logger.js                # Middleware logger con tiempo de respuesta en ms
 │   │   ├── routes/
-│   │   │   └── salidas.js               # Enrutador de /api/salidas y /api/destinos
+│   │   │   ├── salidas.js               # Rutas de salidas y destinos
+│   │   │   ├── empresas.js              # Rutas de gestión de empresas
+│   │   │   ├── reservas.js              # Rutas de reserva y consulta por código
+│   │   │   └── estadisticas.js          # Rutas de métricas y estadísticas
 │   │   ├── controllers/
-│   │   │   └── salidas.controller.js    # Logica CRUD, validaciones y filtros
+│   │   │   ├── salidas.controller.js    # CRUD de salidas, filtros avanzados, PATCH estado, paginación
+│   │   │   ├── empresas.controller.js   # CRUD empresas y restricción 409 por salidas futuras
+│   │   │   ├── reservas.controller.js   # Reserva, código corto, descuento y cancelación con reintegro
+│   │   │   └── estadisticas.controller.js# Agrupaciones por destino, tipo y precios
+│   │   ├── utils/
+│   │   │   └── db.js                    # Capa de persistencia JSON segura con DATA_PATH
 │   │   └── data/
-│   │       └── salidas.json             # 14 salidas iniciales (empresas y rutas reales)
-│   ├── test-api.js                      # Suite automatizada de pruebas para los 6 endpoints
+│   │       ├── salidas.json             # 14 salidas iniciales
+│   │       ├── empresas.json            # 8 empresas fluviales de Iquitos
+│   │       └── reservas.json            # Reservas activas con código corto
+│   ├── .env                             # Variables de entorno (PORT, DATA_PATH)
+│   ├── .env.example
+│   ├── thunder-collection_lanchaya.json # Colección exportada de Thunder Client
+│   ├── postman_collection_lanchaya.json # Colección exportada de Postman
+│   ├── test-api.js                      # Suite automatizada de pruebas HTTP
+│   ├── test-controllers.js              # Pruebas unitarias directas
 │   └── package.json
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx                      # Vista principal, estados de carga, vacio y error
+│   │   ├── App.jsx                      # Cuadro de mando principal y gestión de pestañas
 │   │   ├── components/
-│   │   │   ├── SalidaCard.jsx           # Tarjeta con precios, indicador de cupos y acciones
-│   │   │   ├── Filtros.jsx              # Select destino dinamico, fecha, tipo y buscador
-│   │   │   ├── SalidaForm.jsx           # Modal de creacion y edicion con validacion
-│   │   │   ├── ConfirmModal.jsx         # Modal de confirmacion para eliminar
-│   │   │   ├── Header.jsx               # Navegacion y boton de nueva salida
-│   │   │   ├── StatsBar.jsx             # Metricas rapidas (salidas, cupos, precios)
-│   │   │   └── Toast.jsx                # Notificacion flotante estilo Dynamic Island
+│   │   │   ├── Header.jsx               # Navegación por pestañas iOS y toggle Dark Mode
+│   │   │   ├── SalidaCard.jsx           # Tarjeta de salida con badges de estado y selector rápido
+│   │   │   ├── SalidaDetalleModal.jsx   # Vista de detalle con cuenta regresiva dinámica en tiempo real
+│   │   │   ├── SalidaForm.jsx           # Formulario con select dinámico de empresas
+│   │   │   ├── ReservaModal.jsx         # Modal de reserva y ticket de abordaje Apple Wallet
+│   │   │   ├── EmpresasView.jsx         # Directorio de navieras con RUC y salidas activas
+│   │   │   ├── EmpresaFormModal.jsx     # Registro y edición de empresas con validación de RUC
+│   │   │   ├── ReservasView.jsx         # Buscador de reservas por código corto y cancelación
+│   │   │   ├── EstadisticasView.jsx     # Gráficos de barras SVG de rutas y precios promedio
+│   │   │   ├── Filtros.jsx              # Buscador Spotlight, filtros de precio, hoy/48h y paginación
+│   │   │   ├── StatsBar.jsx             # Métricas rápidas en la cabecera
+│   │   │   ├── ConfirmModal.jsx         # Modal de confirmación para eliminaciones
+│   │   │   └── Toast.jsx                # Notificaciones estilo Dynamic Island
 │   │   ├── services/
-│   │   │   └── api.js                   # Cliente fetch para consumir la API REST
-│   │   ├── index.css                    # Estilos globales y capas Apple Glass
+│   │   │   └── api.js                   # Cliente fetch para todos los módulos
+│   │   ├── index.css                    # Estilos globales y soporte completo Dark Mode
 │   │   └── main.jsx
-│   ├── index.html
+│   ├── .env                             # VITE_API_URL
+│   ├── .env.example
 │   ├── vite.config.js
 │   └── package.json
-├── package.json                         # Scripts de conveniencia en la raiz
 └── README.md
 ```
 
 ---
 
-## Instalacion y Ejecucion
+## Instalación y Ejecución
 
-Requisitos: Tener instalado Node.js (version 18 o superior).
+### Requisitos previos
+- Node.js (versión 18 o superior)
+- npm
 
 ### 1. Iniciar el Backend (Servidor Express)
 
-Abre una terminal y ejecuta:
+Abre una terminal en la carpeta `backend`:
 
 ```bash
 cd backend
@@ -86,16 +109,20 @@ npm install
 npm run dev
 ```
 
-El servidor arrancara en: http://localhost:3000
+El servidor iniciará en: **http://localhost:3000**
 
-Para ejecutar la suite de pruebas automatizadas de la API:
+Para ejecutar la suite de pruebas unitarias y de validación:
+```bash
+npm run test:unit
+```
+O con el servidor activo:
 ```bash
 npm test
 ```
 
 ### 2. Iniciar el Frontend (React + Vite)
 
-Abre otra terminal y ejecuta:
+Abre otra terminal en la carpeta `frontend`:
 
 ```bash
 cd frontend
@@ -103,95 +130,79 @@ npm install
 npm run dev
 ```
 
-La aplicacion web estara disponible en: http://localhost:5173
+La aplicación web estará disponible en: **http://localhost:5173**
 
 ---
 
-## Documentacion de la API REST
+## Documentación de la API REST
 
-Todos los endpoints responden en formato JSON y estan bajo el prefijo /api:
+Todos los endpoints responden en formato JSON uniforme y están agrupados bajo el prefijo `/api`:
 
-| Metodo | Ruta | Descripcion | Codigo Exito | Codigos Error |
-|---|---|---|---|---|
-| GET | /api/destinos | Lista ordenada de destinos unicos sin repetir | 200 OK | 500 |
-| GET | /api/salidas | Lista salidas ordenadas por fecha mas proxima. Acepta query params: ?destino=, ?fecha=, ?tipo=, ?q= | 200 OK | 500 |
-| GET | /api/salidas/:id | Detalle de una salida fluvial | 200 OK | 400, 404 |
-| POST | /api/salidas | Registra una nueva salida fluvial | 201 Created | 400 |
-| PUT | /api/salidas/:id | Actualiza una salida existente | 200 OK | 400, 404 |
-| DELETE | /api/salidas/:id | Elimina una salida del itinerario | 204 No Content | 400, 404 |
+### 1. Salidas Fluviales y Destinos
 
----
+| Método | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| `GET` | `/api/destinos` | Lista de destinos únicos ordenados alfabéticamente | `200` |
+| `GET` | `/api/salidas` | Lista salidas con filtros (`?destino=`, `?fecha=`, `?tipo=`, `?q=`, `?precioMin=`, `?precioMax=`, `?orden=`, `?dir=`, `?rango=hoy\|48h`, `?page=1&limit=6`) | `200` |
+| `GET` | `/api/salidas/:id` | Detalle de una salida | `200`, `404` |
+| `POST` | `/api/salidas` | Registra una salida fluvial con validaciones | `201`, `400` |
+| `PUT` | `/api/salidas/:id` | Actualiza una salida existente | `200`, `400`, `404` |
+| `PATCH` | `/api/salidas/:id/estado` | Cambia estado (`programada`, `abordando`, `zarpó`, `cancelada`) | `200`, `400`, `404` |
+| `DELETE` | `/api/salidas/:id` | Elimina una salida | `204`, `400`, `404` |
 
-### Ejemplos de uso con curl o Thunder Client
+### 2. Gestión de Empresas Fluviales
 
-#### 1. Obtener lista de destinos unicos
-```bash
-curl -X GET http://localhost:3000/api/destinos
-```
-Respuesta (200):
-```json
-["Caballococha", "Mazan", "Nauta", "Pucallpa", "Requena", "Santa Rosa", "Tamshiyacu", "Yurimaguas"]
-```
+| Método | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| `GET` | `/api/empresas` | Lista todas las empresas navieras | `200` |
+| `GET` | `/api/empresas/:id` | Detalle de una empresa | `200`, `404` |
+| `GET` | `/api/empresas/:id/salidas` | Lista todas las salidas de esa empresa | `200`, `404` |
+| `POST` | `/api/empresas` | Registra empresa (Razón Social, RUC 11 dígitos, teléfono, puerto base) | `201`, `400` |
+| `PUT` | `/api/empresas/:id` | Actualiza datos de la empresa | `200`, `400`, `404` |
+| `DELETE` | `/api/empresas/:id` | Elimina empresa (**Rechaza con 409** si tiene salidas futuras) | `204`, `400`, `409` |
 
-#### 2. Filtrar salidas por destino y tipo
-```bash
-curl -X GET "http://localhost:3000/api/salidas?destino=Nauta&tipo=rapido"
-```
+### 3. Reservas de Cupos (Sin Pago)
 
-#### 3. Busqueda por texto (Reto opcional)
-```bash
-curl -X GET "http://localhost:3000/api/salidas?q=Maranon"
-```
+| Método | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| `POST` | `/api/salidas/:id/reservas` | Reserva cupos (Nombre, DNI 8 dígitos, teléfono, cantidad). Descuenta cupos y genera código corto (ej. `LY-4F7K2`). **Rechaza con 409** si cupos no alcanzan | `201`, `400`, `409` |
+| `GET` | `/api/salidas/:id/reservas` | Lista las reservas de una salida | `200`, `404` |
+| `GET` | `/api/reservas/:codigo` | Consulta boleto por código alfanumérico para el pasajero | `200`, `404` |
+| `DELETE` | `/api/reservas/:id` | Cancela reserva y **reintegra los cupos a la embarcación** | `204`, `404` |
 
-#### 4. Registrar una nueva salida (POST)
-```bash
-curl -X POST http://localhost:3000/api/salidas \
-  -H "Content-Type: application/json" \
-  -d '{
-    "empresa": "Expreso Nanay",
-    "embarcacion": "Rio Tigre I",
-    "tipo": "rapido",
-    "destino": "Nauta",
-    "puerto": "Puerto Productores",
-    "fechaHora": "2026-11-12T07:00",
-    "duracionHoras": 2,
-    "precio": 25,
-    "cupos": 35
-  }'
-```
+### 4. Estadísticas del Sistema
+
+| Método | Ruta | Descripción | Respuestas |
+|---|---|---|---|
+| `GET` | `/api/estadisticas` | Total de salidas por destino, por tipo de nave, cupos reservados y precio promedio por destino | `200` |
 
 ---
 
-## Reglas de Validacion
+## Funcionalidades Destacadas
 
-El backend y el frontend aplican las siguientes reglas:
-1. Obligatorios: empresa, destino, puerto y fechaHora no pueden estar vacios.
-2. Precio: Debe ser un valor numerico mayor a 0.
-3. Tipo: Solo admite uno de los siguientes tres valores: lancha, rapido, deslizador.
-4. Fecha y Hora: Al crear un registro, fechaHora no puede estar en el pasado.
-5. Errores HTTP: Respuestas con codigo 400 Bad Request y mensaje descriptivo en { "error": "..." }.
-
----
-
-## Retos Opcionales Implementados (+2 Puntos)
-
-1. Indicador dinamico de cupos disponibles con codigo de color:
-   - Verde: Mas de 15 cupos disponibles (capacidad comoda).
-   - Amarillo: Entre 5 y 15 cupos disponibles (ultimos asientos).
-   - Rojo con pulso animado: Entre 1 y 4 cupos disponibles (a punto de agotarse).
-   - Gris: 0 cupos disponibles (Agotado).
-
-2. Busqueda en tiempo real por texto:
-   - Buscador Spotlight que filtra instantaneamente por nombre de empresa o embarcacion.
-
-3. 14 registros de prueba realistas:
-   - Supera ampliamente el minimo de 8 requeridos con empresas representativas de Iquitos (Naviera Henry, Expreso Maranon, Fluvial Amazonas, Golfinho, Lineas de la Selva, etc.).
-
-4. Diseno Apple Human Interface:
-   - Cuadro de mando responsive para celulares y tablets, modo visual de alto contraste y legibilidad para el sol en puertos.
-   - Skeletons de carga, avisos de desconexion con boton de reintento y notificaciones temporales estilo Dynamic Island.
+1. **Diseño iOS Human Interface (HIG)**:
+   - Navegación superior con barra de segmentos estilo iOS.
+   - Modo Oscuro nativo con toggle en la barra y persistencia en `localStorage`.
+   - Modales fluidos, microinteracciones táctiles y sombras sutiles.
+2. **Cuenta Regresiva en Tiempo Real**:
+   - Cada salida cuenta con un temporizador dinámico que calcula días, horas, minutos y segundos exactos hasta el zarpe.
+3. **Indicador de Cupos con Código de Color**:
+   - Verde: más del 50% de cupos disponibles.
+   - Amarillo: entre 20% y 50% de cupos disponibles.
+   - Rojo con pulso visual: menos del 20% disponible (últimos asientos).
+4. **Boleto Digital Apple Wallet**:
+   - Al reservar se genera una tarjeta de pase de abordaje con código único `LY-XXXXX`, botón de copiado rápido y botón para compartir por WhatsApp.
+5. **Control de Flota y Estados Fluviales**:
+   - Estados: `programada`, `abordando` (con indicador parpadeante), `zarpó` y `cancelada`.
+   - Una salida que ya zarpó o fue cancelada no admite reservas adicionales.
+6. **Protección de Integridad Naviera**:
+   - Una empresa no puede ser eliminada si cuenta con itinerarios futuros pendientes en el río (código HTTP 409 Conflict).
+7. **Búsqueda Avanzada y Paginación**:
+   - Buscador por texto en tiempo real, filtros por rango de precio, botones rápidos de "Hoy" y "Próximas 48h", y paginación de 6 elementos por página.
+   - Persistencia automática de los filtros en `localStorage`.
 
 ---
 
-## Licencia
-Proyecto academico y comunitario desarrollado para el transporte fluvial en la Amazonia Peruana.
+## Autor
+**Engel Soto**  
+*Proyecto Full Stack: LanchaYa Iquitos*
