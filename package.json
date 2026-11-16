@@ -1,0 +1,14 @@
+{
+  "name": "lanchaya-iquitos",
+  "version": "1.0.0",
+  "description": "Sistema Full Stack de Consulta y Gestión de Salidas Fluviales en Iquitos",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:backend": "npm --prefix backend run test"
+  },
+  "keywords": ["iquitos", "lanchas", "fullstack", "react", "express"],
+  "author": "Equipo LanchaYa",
+  "license": "MIT"
+}
