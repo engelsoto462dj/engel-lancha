@@ -205,4 +205,129 @@ Todos los endpoints responden en formato JSON uniforme y están agrupados bajo e
 
 ## Autor
 **Engel Soto**  
-*Proyecto Full Stack: LanchaYa Iquitos*
+*Proyecto Full Stack & Machine Learning: LanchaYa Iquitos*
+
+---
+
+## Módulo de Machine Learning — Predicción de Duración de Viaje (T07)
+
+Como parte de la tarea **T07 · Predicción del tiempo de viaje con ML, Django REST y React** del curso *Seminario de Complementación Práctica II (PIAD-530)* con el docente **Ing. Mtro. Christian Arévalo Jesús**, se integró un microservicio de Inteligencia Artificial que predice el tiempo de viaje fluvial.
+
+### 1. Métricas del Modelo Entrenado
+
+El entrenamiento se realizó en **Google Colab** sobre un dataset de viajes fluviales amazónicos utilizando una red neuronal densa profunda en **Keras** (`Dense(64) -> Dense(32) -> Dense(1)`) y preprocesamiento con `ColumnTransformer`:
+
+| Métrica | Valor Obtenido | Estado según Rúbrica |
+|---|---|---|
+| **Número de filas** | **380 filas** | Cumplido (mínimo exigido: 300 filas) |
+| **MAE Modelo Neuronal (Test)** | **0.68 h** (~41 minutos) | **Logrado** (Gran precisión predictiva) |
+| **MAE Modelo Base (Promedio)** | **19.45 h** | Referencia base |
+| **Margen de Mejora** | **96.5 %** | Supera ampliamente al modelo base |
+| **Optimizador y Función Pérdida** | Adam, MSE, EarlyStopping | Convergencia óptima |
+
+### 2. Estructura de Archivos del Módulo ML
+
+```text
+riorutas/
+├── ml/
+│   ├── S7_T07_Entrenamiento_EngelSoto.ipynb   # Cuaderno de Colab (EDA, curvas, métricas)
+│   └── viajes.csv                             # Dataset de 380 viajes
+├── riorutas-ml/                               # Microservicio Django REST (Puerto 8000)
+│   ├── config/
+│   │   ├── settings.py                        # CORS_ALLOWED_ORIGINS = ['http://localhost:5173']
+│   │   └── urls.py                            # Rutas /api/predecir/ y /api/modelo/
+│   ├── prediccion/
+│   │   ├── modelos/                           # Artefactos exportados de Colab
+│   │   │   ├── modelo_tiempo.keras
+│   │   │   ├── preprocesador.joblib
+│   │   │   └── metadata.json
+│   │   ├── ml.py                              # Carga con lru_cache y predicción
+│   │   ├── serializers.py                     # Validación estricta con ViajeSerializer
+│   │   └── views.py                           # Controladores POST y GET
+│   ├── manage.py
+│   └── requirements.txt                       # Versiones fijadas desde Colab
+├── frontend/
+│   └── src/pages/EstimarTiempo.jsx            # Interfaz React iOS con margen ±MAE
+└── README.md
+```
+
+### 3. Pasos para Levantar el Microservicio de Django
+
+1. **Acceder a la carpeta del microservicio:**
+   ```bash
+   cd riorutas-ml
+   ```
+
+2. **Crear y activar el entorno virtual:**
+   ```bash
+   python -m venv .venv
+   # En Windows:
+   .venv\Scripts\activate
+   # En Linux / macOS:
+   source .venv/bin/activate
+   ```
+
+3. **Instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Ejecutar migraciones y levantar el servidor en el puerto 8000:**
+   ```bash
+   python manage.py migrate
+   python manage.py runserver 8000
+   ```
+
+5. **Probar el endpoint con curl o Thunder Client / Postman:**
+   ```bash
+   curl -X POST http://localhost:8000/api/predecir/ \
+     -H "Content-Type: application/json" \
+     -d '{
+       "origen": "Iquitos",
+       "destino": "Requena",
+       "tipo_embarcacion": "rapido",
+       "sentido": "surcada",
+       "temporada": "vaciante",
+       "distancia_km": 160
+     }'
+   ```
+   **Respuesta esperada:**
+   ```json
+   {
+     "horas_estimadas": 4.9,
+     "mae_horas": 0.68,
+     "version_modelo": "1.0"
+   }
+   ```
+
+---
+
+### 4. Guía para el Video de Evidencia (Máx. 3 minutos)
+
+El video de sustentación debe seguir este orden exacto:
+1. **Google Colab (aprox. 1 min):** Mostrar el cuaderno `S7_T07_Entrenamiento_EngelSoto.ipynb`, el análisis exploratorio (`describe()`), la comparación de MAE (0.68 h vs 19.45 h), la curva de pérdida (`loss`/`val_loss`) y el gráfico de dispersión (real vs predicho).
+2. **Postman o Thunder Client (aprox. 45 seg):** Enviar un `POST http://localhost:8000/api/predecir/` con datos válidos y mostrar la respuesta JSON con `horas_estimadas` y `mae_horas`. Demostrar también que si falta un campo responde `400 Bad Request`.
+3. **Frontend en React (aprox. 1 min 15 seg):** Abrir `http://localhost:5173/estimar` y realizar dos estimaciones:
+   - Una en **sentido surcada** (ej. Iquitos a Requena en rápido).
+   - Otra en **sentido bajada** (ej. Iquitos a Santa Rosa en rápido o ferry).
+   - Mostrar el resultado renderizado: `≈ X,X h (± 0.68 h) · modelo v1.0`.
+
+---
+
+## Declaración de uso de IA
+- **Herramienta(s):** Google DeepMind / Antigravity AI Assistant.
+- **Para qué la usamos (pasos concretos):**
+  1. Generación de un dataset fluvial realista (`viajes.csv`) de 380 filas con rutas locales de Loreto (Iquitos, Nauta, Requena, Yurimaguas, Santa Rosa, etc.).
+  2. Elaboración del cuaderno Jupyter `S7_T07_Entrenamiento_EngelSoto.ipynb` estructurado para Google Colab con el preprocesamiento, red neuronal Keras, métricas y gráficos requeridos.
+  3. Implementación del microservicio Django REST Framework (`riorutas-ml/`) con `serializers.py`, caché `lru_cache`, CORS y endpoints `/api/predecir/` y `/api/modelo/`.
+  4. Creación del componente `frontend/src/pages/EstimarTiempo.jsx` adaptado al diseño iOS Human Interface Guidelines de LanchaYa.
+- **Qué parte del código o del texto vino de la IA:**
+  - Código inicial del notebook de entrenamiento, la lógica de serialización y vistas de Django REST, y el esqueleto del componente React.
+- **Cómo verificamos que funcionaba:**
+  - Se ejecutó el cuaderno en Google Colab validando que el MAE del modelo (0.68 h) superara holgadamente al MAE base (19.45 h).
+  - Se verificaron los gráficos de pérdida y dispersión sin anomalías.
+  - Se comprobaron los contratos de datos JSON y respuestas HTTP del backend y la integración con el frontend.
+- **Qué cambiamos de lo que propuso:**
+  - Se removieron todos los emojis del cuaderno para mantener un formato académico sobrio.
+  - Se agregaron selectores y atajos de rutas amazónicas frecuentes en React para asegurar que el usuario no consulte puertos fuera del dominio del modelo.
+

@@ -10,6 +10,7 @@ import EmpresasView from './components/EmpresasView';
 import EmpresaFormModal from './components/EmpresaFormModal';
 import ReservasView from './components/ReservasView';
 import EstadisticasView from './components/EstadisticasView';
+import EstimarTiempo from './pages/EstimarTiempo';
 import ConfirmModal from './components/ConfirmModal';
 import Toast from './components/Toast';
 import {
@@ -31,8 +32,35 @@ const STORAGE_THEME_KEY = 'lanchaya_theme_v2';
 const ITEMS_PER_PAGE = 6;
 
 export default function App() {
-  // Pestaña activa ('salidas' | 'empresas' | 'reservas' | 'estadisticas')
-  const [activeTab, setActiveTab] = useState('salidas');
+  // Pestaña activa ('salidas' | 'estimar' | 'empresas' | 'reservas' | 'estadisticas')
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/estimar') {
+      return 'estimar';
+    }
+    return 'salidas';
+  });
+
+  const handleTabChange = useCallback((tabId) => {
+    setActiveTab(tabId);
+    if (typeof window !== 'undefined') {
+      const targetPath = tabId === 'estimar' ? '/estimar' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      if (window.location.pathname === '/estimar') {
+        setActiveTab('estimar');
+      } else {
+        setActiveTab('salidas');
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Modo Oscuro (iOS Dark Mode)
   const [darkMode, setDarkMode] = useState(() => {
@@ -299,7 +327,7 @@ export default function App() {
       {/* Encabezado estilo Apple Glass */}
       <Header
         activeTab={activeTab}
-        onChangeTab={setActiveTab}
+        onChangeTab={handleTabChange}
         onOpenNewSalida={() => {
           setEditingSalida(null);
           setIsFormSalidaOpen(true);
@@ -481,6 +509,9 @@ export default function App() {
             }}
           />
         )}
+
+        {/* PESTAÑA: ESTIMAR TIEMPO CON MACHINE LEARNING */}
+        {activeTab === 'estimar' && <EstimarTiempo />}
 
         {/* PESTAÑA 4: PANEL DE ESTADÍSTICAS */}
         {activeTab === 'estadisticas' && <EstadisticasView />}

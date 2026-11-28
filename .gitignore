@@ -28,3 +28,37 @@ Thumbs.db
 *.sln
 *.sw?
 
+# Python & Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+db.sqlite3
+db.sqlite3-journal
+riorutas-ml/.venv/
+riorutas-ml/db.sqlite3
+keras.json
+*/keras.json
+*/*/keras.json
+
+
