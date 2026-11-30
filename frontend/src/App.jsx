@@ -503,50 +503,53 @@ export default function App() {
             onDeleteEmpresa={(emp) => setDeletingEmpresa(emp)}
             onFilterByEmpresa={handleFilterByEmpresa}
           />
-        )}
+          )}
 
-        {/* PESTAÑA 3: MIS RESERVAS / CONSULTAR POR CÓDIGO */}
-        {activeTab === 'reservas' && (
-          <ReservasView
-            onToast={(t) => setToast(t)}
-            onRefreshSalidas={() => {
-              cargarSalidas();
-              cargarEmpresas();
-            }}
-          />
-        )}
+          {/* PESTAÑA 3: MIS RESERVAS / CONSULTAR POR CÓDIGO */}
+          {activeTab === 'reservas' && (
+            <ReservasView
+              onToast={(t) => setToast(t)}
+              onRefreshSalidas={() => {
+                cargarSalidas();
+                cargarEmpresas();
+              }}
+            />
+          )}
 
-        {/* PESTAÑA: ESTIMAR TIEMPO CON MACHINE LEARNING */}
-        {activeTab === 'estimar' && <EstimarTiempo />}
+          {/* PESTAÑA: ESTIMAR TIEMPO CON MACHINE LEARNING */}
+          {activeTab === 'estimar' && <EstimarTiempo />}
 
         {/* PESTAÑA: CLASIFICADOR DE EMBARCACIONES (TEACHABLE MACHINE / VISION T08) */}
         {activeTab === 'clasificar' && <ClasificarFoto />}
 
-        {/* PESTAÑA 4: PANEL DE ESTADÍSTICAS */}
-        {activeTab === 'estadisticas' && <EstadisticasView />}
-      </main>
+          {/* PESTAÑA: CLASIFICADOR DE EMBARCACIONES (TEACHABLE MACHINE / VISION T08) */}
+          {activeTab === 'clasificar' && <ClasificarFoto />}
 
-      {/* Modal / Sheet Formulario de Salida */}
-      <SalidaForm
-        isOpen={isFormSalidaOpen}
-        onClose={() => setIsFormSalidaOpen(false)}
-        onSave={handleSaveSalida}
-        editingSalida={editingSalida}
-        empresas={empresas}
-      />
+          {/* PESTAÑA 4: PANEL DE ESTADÍSTICAS */}
+          {activeTab === 'estadisticas' && <EstadisticasView />}
+        </main>
 
-      {/* Modal Formulario de Empresa */}
-      <EmpresaFormModal
-        isOpen={isFormEmpresaOpen}
-        onClose={() => setIsFormEmpresaOpen(false)}
-        onSave={handleSaveEmpresa}
-        editingEmpresa={editingEmpresa}
-      />
+        {/* Modal / Sheet Formulario de Salida */}
+        <SalidaForm
+          isOpen={isFormSalidaOpen}
+          onClose={() => setIsFormSalidaOpen(false)}
+          onSave={handleSaveSalida}
+          editingSalida={editingSalida}
+          empresas={empresas}
+        />
 
-      {/* Modal de Detalle de Salida con cuenta regresiva */}
-      <SalidaDetalleModal
-        isOpen={Boolean(detailSalida)}
-        onClose={() => setDetailSalida(null)}
+        {/* Modal Formulario de Empresa */}
+        <EmpresaFormModal
+          isOpen={isFormEmpresaOpen}
+          onClose={() => setIsFormEmpresaOpen(false)}
+          onSave={handleSaveEmpresa}
+          editingEmpresa={editingEmpresa}
+        />
+
+        {/* Modal de Detalle de Salida con cuenta regresiva */}
+        <SalidaDetalleModal
+          isOpen={Boolean(detailSalida)}
+          onClose={() => setDetailSalida(null)}
         salida={detailSalida}
         onOpenReservar={(s) => setReservarSalida(s)}
       />
