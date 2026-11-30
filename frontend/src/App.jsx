@@ -11,6 +11,7 @@ import EmpresaFormModal from './components/EmpresaFormModal';
 import ReservasView from './components/ReservasView';
 import EstadisticasView from './components/EstadisticasView';
 import EstimarTiempo from './pages/EstimarTiempo';
+import ClasificarFoto from './pages/ClasificarFoto';
 import ConfirmModal from './components/ConfirmModal';
 import Toast from './components/Toast';
 import {
@@ -32,10 +33,11 @@ const STORAGE_THEME_KEY = 'lanchaya_theme_v2';
 const ITEMS_PER_PAGE = 6;
 
 export default function App() {
-  // Pestaña activa ('salidas' | 'estimar' | 'empresas' | 'reservas' | 'estadisticas')
+  // Pestaña activa ('salidas' | 'estimar' | 'clasificar' | 'empresas' | 'reservas' | 'estadisticas')
   const [activeTab, setActiveTab] = useState(() => {
-    if (typeof window !== 'undefined' && window.location.pathname === '/estimar') {
-      return 'estimar';
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname === '/clasificar') return 'clasificar';
+      if (window.location.pathname === '/estimar') return 'estimar';
     }
     return 'salidas';
   });
@@ -43,7 +45,9 @@ export default function App() {
   const handleTabChange = useCallback((tabId) => {
     setActiveTab(tabId);
     if (typeof window !== 'undefined') {
-      const targetPath = tabId === 'estimar' ? '/estimar' : '/';
+      let targetPath = '/';
+      if (tabId === 'clasificar') targetPath = '/clasificar';
+      else if (tabId === 'estimar') targetPath = '/estimar';
       if (window.location.pathname !== targetPath) {
         window.history.pushState(null, '', targetPath);
       }
@@ -52,7 +56,9 @@ export default function App() {
 
   useEffect(() => {
     const onPop = () => {
-      if (window.location.pathname === '/estimar') {
+      if (window.location.pathname === '/clasificar') {
+        setActiveTab('clasificar');
+      } else if (window.location.pathname === '/estimar') {
         setActiveTab('estimar');
       } else {
         setActiveTab('salidas');
@@ -512,6 +518,9 @@ export default function App() {
 
         {/* PESTAÑA: ESTIMAR TIEMPO CON MACHINE LEARNING */}
         {activeTab === 'estimar' && <EstimarTiempo />}
+
+        {/* PESTAÑA: CLASIFICADOR DE EMBARCACIONES (TEACHABLE MACHINE / VISION T08) */}
+        {activeTab === 'clasificar' && <ClasificarFoto />}
 
         {/* PESTAÑA 4: PANEL DE ESTADÍSTICAS */}
         {activeTab === 'estadisticas' && <EstadisticasView />}

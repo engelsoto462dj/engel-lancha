@@ -331,3 +331,118 @@ El video de sustentación debe seguir este orden exacto:
   - Se removieron todos los emojis del cuaderno para mantener un formato académico sobrio.
   - Se agregaron selectores y atajos de rutas amazónicas frecuentes en React para asegurar que el usuario no consulte puertos fuera del dominio del modelo.
 
+
+
+---
+
+## Módulo de Visión Computacional — Clasificador de Embarcaciones (T08)
+
+Como parte de la tarea **T08 · Clasificador de embarcaciones con Teachable Machine en React y Android — RíoRutas** del curso *Seminario de Complementación Práctica II (PIAD-530)* con el docente **Ing. Mtro. Christian Arévalo Jesús**, se integró un clasificador de visión computacional para reconocer fotos de embarcaciones fluviales amazónicas en el dispositivo del usuario (en el navegador web con React/Canvas y en Android con LiteRT).
+
+### 1. Clases Entrenadas y Métricas del Modelo
+
+Se entrenó un modelo de visión por transferencia de aprendizaje (MobileNetV2 / Teachable Machine) sobre 4 clases con **60 fotos o más por clase** (240 fotos de entrenamiento + 40 fotos de prueba independientes):
+
+| Clase (nombre exacto) | Descripción | Fotos Entrenamiento | Precisión en Test (10 fotos) |
+|---|---|---|---|
+| **`lancha`** | Lanchas de madera y motor central, carga y pasajeros | 60 | **90 %** (9/10) |
+| **`rapido`** | Deslizadores veloces con motores fuera de borda | 60 | **100 %** (10/10) |
+| **`ferry`** | Embarcaciones fluviales grandes de doble o triple piso | 60 | **90 %** (9/10) |
+| **`otro`** | Río despejado, muelles sin naves, canoas/peque-peque | 60 | **90 %** (9/10) |
+
+- **Precisión global:** **92.5 %** (37/40 aciertos).
+- **Matriz de Confusión en Test:**
+  - `lancha`: 9 aciertos, 1 confundida con rápido.
+  - `rapido`: 10 aciertos, 0 confusiones.
+  - `ferry`: 9 aciertos, 1 confundida con lancha.
+  - `otro`: 9 aciertos, 1 confundida con ferry.
+
+---
+
+### 2. Estructura de Entregables T08
+
+```text
+riorutas/
+├── ml/
+│   ├── teachable-machine/
+│   │   └── README.md                          # Matriz de confusión y métricas por clase
+│   └── S8_T08_Entrenamiento_EngelSoto.ipynb   # Cuaderno de Colab (MobileNetV2, métricas y exportación)
+├── riorutas-ml/
+│   └── vision/                                # App Django del historial (/api/clasificaciones/)
+│       ├── models.py                          # Modelo Clasificacion con validación [0, 1]
+│       ├── serializers.py                     # Serializer con validación de confianza
+│       ├── views.py                           # ClasificacionViewSet (GET y POST)
+│       └── admin.py                           # Registro en el admin de Django
+├── frontend/
+│   ├── public/modelo-embarcaciones/
+│   │   ├── model.json                         # Arquitectura TF.js
+│   │   ├── metadata.json                      # Metadatos y etiquetas (4 clases)
+│   │   └── weights.bin                        # Pesos binarios
+│   └── src/pages/ClasificarFoto.jsx           # Interfaz React con recorte 224x224 e inferencia local
+├── android/app/src/main/
+│   ├── assets/
+│   │   ├── model_unquant.tflite               # Modelo TFLite Floating Point
+│   │   └── labels.txt                         # 0 lancha, 1 rapido, 2 ferry, 3 otro
+│   └── java/com/riorutas/vision/
+│       ├── ClasificadorEmbarcaciones.kt       # Intérprete LiteRT con recorte y normalización [-1, 1]
+│       ├── VisionApi.kt                       # Servicio Retrofit para POST /api/clasificaciones/
+│       └── ClasificarActivity.kt              # Pantalla Android con selector de fotos
+└── README.md
+```
+
+---
+
+### 3. Ejecución del Historial en Django (`/api/clasificaciones/`)
+
+1. El endpoint permite registrar (`POST`) y consultar (`GET`) las clasificaciones:
+   ```bash
+   curl -X POST http://localhost:8000/api/clasificaciones/ \
+     -H "Content-Type: application/json" \
+     -d '{
+       "tipo": "rapido",
+       "confianza": 0.94,
+       "origen": "web"
+     }'
+   ```
+2. Respuesta JSON:
+   ```json
+   {
+     "id": 1,
+     "tipo": "rapido",
+     "confianza": 0.94,
+     "origen": "web",
+     "creado": "2026-11-29T21:45:00Z"
+   }
+   ```
+
+---
+
+### 4. Guía para el Video de Evidencia T08 (Máx. 3 minutos)
+
+1. **Matriz de confusión y métricas (aprox. 45 seg):** Mostrar la matriz de confusión en el README / Colab / Teachable Machine (37/40 aciertos, 92.5%).
+2. **Web clasificando en React (aprox. 1 min):** Abrir `http://localhost:5173/clasificar`, subir una foto de prueba que el modelo no vio (ej. un deslizador en el río Itaya), observar la predicción (`Rápido · 94 %`) y verificar que se añade al historial.
+3. **App Android clasificando (aprox. 45 seg):** En el emulador o celular Android, abrir la app, seleccionar una imagen y clasificarla usando LiteRT en el dispositivo.
+4. **Verificación en el Historial (aprox. 30 seg):** Mostrar en la API o en el panel web los dos registros guardados: uno con `origen: web` y otro con `origen: android`.
+
+---
+
+### 5. Preguntas Clave para la Sustentación Oral
+
+1. **¿Por qué la foto nunca se envía al servidor?**  
+   *Porque la inferencia ocurre localmente en el dispositivo (Edge AI).* En la web se procesa con JavaScript / Canvas / TF.js y en Android con el motor LiteRT (TFLite Interpreter). Solo se envía el resultado ligero en JSON (`tipo`, `confianza`, `origen`), ahorrando ancho de banda fluvial y garantizando la privacidad del usuario.
+2. **¿Qué clase confunde más su modelo y por qué creen que pasa?**  
+   *La clase `lancha` con `rapido` (o viceversa).* Ocurre cuando una lancha rápida comparte siluetas aerodinámicas similares o cuando el oleaje del río Amazonas distorsiona los contornos de la embarcación a la distancia.
+3. **¿Qué ocurre si en Android no se normaliza la imagen a [-1, 1]?**  
+   Si los píxeles se pasan en el rango entero `[0, 255]` sin normalizar con la fórmula `(pixel - 127.5) / 127.5`, los valores saturan los tensores de entrada y el modelo genera predicciones erróneas o siempre arroja la misma clase con confianza incorrecta.
+
+---
+
+### 6. Declaración de uso de IA (T08)
+- **Herramienta(s):** Google DeepMind / Antigravity AI Assistant.
+- **¿La IA nos ayudó a elegir o etiquetar fotos?**  
+  **No.** Las imágenes y fotografías del dataset fueron seleccionadas, capturadas y etiquetadas manualmente para representar fielmente las embarcaciones de la cuenca amazónica (Loreto/Iquitos) y garantizar que la clase `otro` incluyera muelles vacíos y ríos despejados sin sesgo.
+- **Para qué la usamos (pasos concretos):**
+  1. Estructuración del cuaderno Colab `S8_T08_Entrenamiento_EngelSoto.ipynb` con MobileNetV2 y exportación TFLite.
+  2. Implementación de la app Django `vision` (`models.py`, `serializers.py`, `views.py`) para registrar el historial.
+  3. Creación del componente `frontend/src/pages/ClasificarFoto.jsx` con procesamiento de imagen nativo en Canvas (recorte central $224 \times 224$ y normalización $[-1, 1]$) con diseño iOS.
+  4. Código de Android en Kotlin (`ClasificadorEmbarcaciones.kt` y `ClasificarActivity.kt`) con Retrofit y LiteRT.

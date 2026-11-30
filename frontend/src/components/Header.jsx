@@ -1,5 +1,5 @@
 import React from 'react';
-import { Waves, Plus, RefreshCw, Moon, Sun, Ship, Building2, Ticket, BarChart3, Gauge } from 'lucide-react';
+import { Waves, Plus, RefreshCw, Moon, Sun, Ship, Building2, Ticket, BarChart3, Gauge, Camera } from 'lucide-react';
 
 export default function Header({
   activeTab,
@@ -14,6 +14,7 @@ export default function Header({
   const tabs = [
     { id: 'salidas', label: 'Salidas', icon: Ship },
     { id: 'estimar', label: 'Estimar Tiempo', icon: Gauge },
+    { id: 'clasificar', label: 'Clasificar Foto', icon: Camera },
     { id: 'empresas', label: 'Empresas', icon: Building2 },
     { id: 'reservas', label: 'Mis Reservas', icon: Ticket },
     { id: 'estadisticas', label: 'Panel', icon: BarChart3 },
