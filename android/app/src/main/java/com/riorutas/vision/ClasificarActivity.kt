@@ -18,7 +18,7 @@ class ClasificarActivity : AppCompatActivity() {
     private lateinit var binding: ActivityClasificarBinding
     private lateinit var clasificador: ClasificadorEmbarcaciones
     private val api = Retrofit.Builder()
-        .baseUrl("http://10.0.2.2:8000/") // 10.0.2.2 = IP de tu PC vista desde el emulador
+        .baseUrl("http://172.20.10.4:8000/") // IP de tu PC para celular físico
         .addConverterFactory(GsonConverterFactory.create())
         .build().create(VisionApi::class.java)
 
